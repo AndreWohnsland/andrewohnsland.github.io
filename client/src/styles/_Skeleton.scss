@@ -1,5 +1,7 @@
+@use 'variables' as *;
+
 .skeleton {
-  background: #ddd;
+  background: var(--skeleton);
   overflow: hidden;
   margin: 10px 0;
   border-radius: 4px;
@@ -19,38 +21,13 @@
 }
 
 .skeleton-wrapper {
-  margin: 20px auto;
+  margin: 0 auto 14px;
   padding: 10px 15px;
-  border-radius: 4px;
+  border: 1px solid var(--border);
+  border-radius: $container-radius;
+  background: var(--surface);
   position: relative;
   overflow: hidden;
-}
-
-/* skeleton profile */
-.skeleton-profile {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  grid-gap: 30px;
-  align-items: center;
-}
-
-/* themes */
-.skeleton-wrapper.light {
-  background: #f2f2f2;
-  box-shadow:
-    5px 5px 10px rgba(0, 0, 0, 0.3),
-    2px 2px 3px rgba(0, 0, 0, 0.205),
-    -1px 0px 1px rgba(0, 0, 0, 0.178);
-}
-.skeleton-wrapper.dark {
-  background: rgb(29, 29, 29);
-  box-shadow:
-    5px 5px 10px rgba(0, 0, 0, 0.3),
-    2px 2px 3px rgba(0, 0, 0, 0.205),
-    -1px 0px 1px rgba(0, 0, 0, 0.178);
-}
-.skeleton-wrapper.dark .skeleton {
-  background: #777;
 }
 
 /* animation effects */
@@ -70,7 +47,7 @@
   transform: skewX(-20deg);
   box-shadow: 0 0 30px 30px rgba(255, 255, 255, 0.2);
 }
-.dark .shimmer {
+[data-bs-theme='dark'] .shimmer {
   background: rgba(255, 255, 255, 0.05);
   box-shadow: 0 0 30px 30px rgba(255, 255, 255, 0.05);
 }

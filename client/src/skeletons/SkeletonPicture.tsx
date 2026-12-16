@@ -1,15 +1,9 @@
 import React, { FunctionComponent } from 'react'
 import Shimmer from './Shimmer'
 
-type SkeletopProps = {
-  theme: string
-}
-
-const SkeletonArticle: FunctionComponent<SkeletopProps> = ({ theme }) => {
-  const themeClass: string = theme || 'dark'
-
+const SkeletonArticle: FunctionComponent = () => {
   return (
-    <div className={`skeleton-wrapper ${themeClass}`}>
+    <div className="skeleton-wrapper">
       <div className="skeleton-picture" />
       <Shimmer />
     </div>

@@ -1,81 +1,52 @@
-$font-color-danger: rgb(146, 0, 0);
-$bg-danger: rgb(255, 141, 141);
-$border-danger: rgb(146, 0, 0);
-
-$font-color-warning: rgb(117, 91, 43);
-$bg-warning: rgb(255, 198, 92);
-$border-warning: rgb(148, 104, 22);
-
-$font-color-info: rgb(87, 87, 87);
-$bg-info: rgb(211, 211, 211);
-$border-info: rgb(87, 87, 87);
-
-$font-color-helpful: rgb(0, 141, 47);
-$bg-helpful: rgb(104, 241, 168);
-$border-helpful: rgb(0, 141, 47);
-
-$border-width: 6px;
-@use 'variables' as *;
-
-.md-block {
-  border-radius: 5px;
-  padding: 7px 15px 7px 10px;
-  margin-bottom: 15px;
-  background-color: $bg-helpful;
-  p {
-    margin-bottom: 0px;
-  }
-}
-
 .blog-md {
   .danger,
   .warning,
   .info,
   .helpful {
-    border-radius: 5px;
-    padding: 7px 15px 7px 10px;
-    margin-bottom: 15px;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 1rem;
+    border-left: 3px solid var(--callout);
+    background-color: color-mix(in srgb, var(--callout) 11%, var(--surface));
     p {
-      margin-bottom: 0px;
+      margin-bottom: 0;
     }
     &::before {
-      font-weight: 600;
+      display: block;
+      margin-bottom: 2px;
+      color: var(--callout);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
     }
   }
 
   .danger {
-    background-color: $bg-danger;
-    color: $font-color-danger;
-    border-left: $border-width solid $border-danger;
+    --callout: var(--callout-danger);
     &::before {
-      content: '❗ Take Care';
+      content: 'Take care';
     }
   }
 
   .warning {
-    background-color: $bg-warning;
-    color: $font-color-warning;
-    border-left: $border-width solid $border-warning;
+    --callout: var(--callout-warning);
     &::before {
-      content: '⚠️ Warning';
+      content: 'Warning';
     }
   }
 
   .info {
-    background-color: $bg-info;
-    color: $font-color-info;
-    border-left: $border-width solid $border-info;
+    --callout: var(--callout-info);
     &::before {
-      content: '❔ Info';
+      content: 'Info';
     }
   }
 
   .helpful {
-    background-color: $bg-helpful;
-    color: $font-color-helpful;
-    border-left: $border-width solid $border-helpful;
+    --callout: var(--callout-helpful);
     &::before {
-      content: '✅ Tip';
+      content: 'Tip';
     }
   }
 }

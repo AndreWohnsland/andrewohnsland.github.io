@@ -35,9 +35,7 @@ const PictureList: React.FC = () => {
       <main className="content-container h-100">
         <div className="main-text-picture">
           {(status === 'loading' || status === 'idle') &&
-            [1, 2, 3, 4, 5].map((n) => (
-              <SkeletonPicture key={n} theme="dark" />
-            ))}
+            [1, 2, 3, 4, 5].map((n) => <SkeletonPicture key={n} />)}
           {status === 'error' && <p>Error fetching data!</p>}
           {status === 'success' && (
             <>
@@ -45,7 +43,7 @@ const PictureList: React.FC = () => {
                 <PhotoAlbum
                   layout="masonry"
                   photos={data}
-                  spacing={3}
+                  spacing={8}
                   columns={(containerWidth) => {
                     if (containerWidth < 550) return 1
                     if (containerWidth < 950) return 2

@@ -11,6 +11,7 @@ import capFirst from '../../util/stringHelper'
 import { IElement } from '../../Interfaces/element.interface'
 import Recommender from './Recommender'
 import NotFoundElement from './NotFoundElement'
+import CategoryTags from './CategoryTags'
 
 const queryOption = {
   staleTime: 300000,
@@ -50,12 +51,6 @@ const ElementView: React.FC<ElementViewProps> = ({ elementType }) => {
     queryOption,
   )
 
-  const createDateTag = (d: IElement): string => {
-    return `Created: ${dateFormatter(
-      d.createdAt,
-    )} | Latest update: ${dateFormatter(d.updatedAt)}`
-  }
-
   const chooseHeader = (s: string, d: IElement | undefined) => {
     if (s === 'loading') return 'Loading ....'
     if (s === 'error') return 'Error getting data!'
@@ -87,11 +82,12 @@ const ElementView: React.FC<ElementViewProps> = ({ elementType }) => {
             </div>
             {status === 'success' && data && (
               <>
-                <p className="blog-date">{createDateTag(data)}</p>
                 <p className="blog-description">{data.description}</p>
-                <p className="blog-categories">
-                  Categories: {data.category.sort().join(', ')}
-                </p>
+                <div className="blog-meta">
+                  <span>Created {dateFormatter(data.createdAt)}</span>
+                  <span>Updated {dateFormatter(data.updatedAt)}</span>
+                  <CategoryTags categories={data.category} />
+                </div>
                 <hr className="blog-divider" />
                 <MarkdownBlock sourcedata={data.text} maxWidth={maxWidth} />
                 {elementType === 'project' && (

@@ -1,0 +1,69 @@
+.custom-navbar {
+  --bs-navbar-padding-x: 1rem;
+  --bs-navbar-color: rgba(255, 255, 255, 0.74);
+  --bs-navbar-hover-color: #fff;
+  --bs-navbar-active-color: #fff;
+  --bs-navbar-brand-color: #fff;
+  --bs-navbar-brand-hover-color: #fff;
+  --bs-navbar-brand-margin-end: 0;
+  background-color: var(--navbar-bg);
+  border-bottom: 1px solid var(--navbar-border);
+  flex-wrap: wrap;
+
+  // Equal-width sides keep the page links centred on the viewport, whatever
+  // the brand and tools measure.
+  .navbar-brand,
+  .navbar-tools {
+    flex: 1;
+  }
+
+  .nav-link {
+    border-radius: 6px;
+    &.active {
+      background-color: rgba(255, 255, 255, 0.16);
+    }
+  }
+
+  .dropdown-menu {
+    --bs-dropdown-bg: var(--surface);
+    --bs-dropdown-border-color: var(--border);
+    --bs-dropdown-link-active-bg: var(--chip-bg);
+    --bs-dropdown-link-active-color: var(--chip-text);
+  }
+
+  // Too narrow for one row: the page links get their own row instead of
+  // hiding behind a toggler.
+  @media (max-width: 767.98px) {
+    .navbar-sections {
+      order: 1;
+      flex-basis: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+.navbar-tools {
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: #fff;
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+  }
+}
+
+.github {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

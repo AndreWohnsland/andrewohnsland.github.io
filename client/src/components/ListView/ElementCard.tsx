@@ -2,18 +2,14 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import dateFormatter from './dateFormatter'
 import { IElement } from '../../Interfaces/element.interface'
+import CategoryTags from './CategoryTags'
 
 type ElementCardProps = {
   element: IElement
   elementType: string
-  uid: string
 }
 
-const ElementCard: React.FC<ElementCardProps> = ({
-  element,
-  elementType,
-  uid,
-}) => {
+const ElementCard: React.FC<ElementCardProps> = ({ element, elementType }) => {
   const createdAt = dateFormatter(element.createdAt)
   const updatedAt = dateFormatter(element.updatedAt)
 
@@ -36,11 +32,7 @@ const ElementCard: React.FC<ElementCardProps> = ({
         </h3>
         <span className="element-card-info">{createDateTag()}</span>
         <p className="element-card-desc">{element.description}</p>
-        <p className="element-card-category">
-          {element.category.sort().map((cat) => {
-            return <span key={`${uid}-${cat}`}>{`#${cat}`}</span>
-          })}
-        </p>
+        <CategoryTags categories={element.category} />
       </div>
     </Link>
   )

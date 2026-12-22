@@ -1,8 +1,9 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
+import 'bootstrap/dist/css/bootstrap.min.css'
+import '@fontsource-variable/inter'
 import './styles/index.scss'
 import App from './App'
-import 'bootstrap/dist/css/bootstrap.min.css'
 import { ThemeContextProvider } from './contexts/ThemeContext'
 import { AuthContextProvider } from './contexts/AuthContext'
 

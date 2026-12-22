@@ -94,9 +94,7 @@ const ListView: React.FC<ListViewProps> = ({ elementType, header }) => {
       <main className="content-container h-100">
         <div className="main-text">
           {status === 'loading' &&
-            [1, 2, 3, 4, 5].map((n) => (
-              <SkeletonArticle key={n} theme="dark" />
-            ))}
+            [1, 2, 3, 4, 5].map((n) => <SkeletonArticle key={n} />)}
           {status === 'error' && <p>Error fetching data!</p>}
           {status === 'success' && data && (
             <>
@@ -111,7 +109,6 @@ const ListView: React.FC<ListViewProps> = ({ elementType, header }) => {
                     key={element._id}
                     element={element}
                     elementType={elementType}
-                    uid={element._id}
                   />
                 )
               })}

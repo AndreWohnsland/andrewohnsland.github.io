@@ -38,20 +38,17 @@ const Recommender: React.FC<ElementViewProps> = ({
         recommended.length != 0 && (
           <>
             <hr className="blog-divider" />
-            <h6>You may also like:</h6>
+            <h2 className="blog-recommendation-title">You may also like</h2>
             <div className="blog-recommendation-holder">
-              {recommended.map((element) => {
-                return (
-                  <p key={element._id}>
-                    <Link
-                      to={`/${elementType}/${element.slug}`}
-                      style={{ textDecoration: 'none' }}
-                    >
-                      <span className="blog-recommended">{element.title}</span>
-                    </Link>
-                  </p>
-                )
-              })}
+              {recommended.map((element) => (
+                <Link
+                  key={element._id}
+                  to={`/${elementType}/${element.slug}`}
+                  className="blog-recommended"
+                >
+                  {element.title}
+                </Link>
+              ))}
             </div>
           </>
         )}

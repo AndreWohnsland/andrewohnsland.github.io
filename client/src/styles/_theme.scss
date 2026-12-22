@@ -1,0 +1,50 @@
+@use 'variables' as *;
+
+// ThemeContext sets data-bs-theme on <html>, so Bootstrap's own color mode and
+// these tokens always switch together.
+[data-bs-theme='light'] {
+  --page-bg: #f4f6fa;
+  --surface: #ffffff;
+  --text: #1a1f29;
+  --text-muted: #5a6373;
+  --border: #dde1ea;
+  --accent: #004ea7;
+  --accent-rgb: 0, 78, 167;
+  --navbar-bg: #004ea7;
+  --navbar-border: transparent;
+  --chip-bg: #e6eefa;
+  --chip-text: #003d85;
+  --skeleton: #e3e6ed;
+  --callout-danger: #b3261e;
+  --callout-warning: #8a5a00;
+  --callout-info: #5a6373;
+  --callout-helpful: #17794a;
+}
+
+[data-bs-theme='dark'] {
+  --page-bg: #13161b;
+  --surface: #1b1f26;
+  --text: #e7e9ee;
+  --text-muted: #9aa3b2;
+  --border: #2a303a;
+  --accent: #7db0ff;
+  --accent-rgb: 125, 176, 255;
+  --navbar-bg: #0f1a2e;
+  --navbar-border: #22304a;
+  --chip-bg: #1f2c44;
+  --chip-text: #a9c8ff;
+  --skeleton: #2a303a;
+  --callout-danger: #ff8a80;
+  --callout-warning: #f0b955;
+  --callout-info: #9aa3b2;
+  --callout-helpful: #5fd39a;
+}
+
+[data-bs-theme] {
+  --bs-body-bg: var(--page-bg);
+  --bs-body-color: var(--text);
+  --bs-border-color: var(--border);
+  --bs-link-color-rgb: var(--accent-rgb);
+  --bs-link-hover-color-rgb: var(--accent-rgb);
+  --bs-body-font-family: #{$font-default};
+}

@@ -1,5 +1,8 @@
 @use 'variables' as *;
 
+// Matches the background react-syntax-highlighter's vscDarkPlus sets inline.
+$code-bg: #1e1e1e;
+
 .blog-md {
   counter-reset: picturenumber;
   pre {
@@ -17,7 +20,6 @@
   h4,
   h5,
   h6 {
-    text-align: left;
     padding: 15px 0px 2px 0px;
   }
   li p {
@@ -25,13 +27,13 @@
   }
 
   .header-code {
-    font-family: $font-default;
-    text-align: left;
-    padding: 1px 0px 3px 15px;
-    font-size: 0.9rem;
-    margin-bottom: 0px;
-    color: #e2e2e2;
-    background-color: #000000;
+    max-width: none;
+    padding: 8px 16px 0;
+    margin-bottom: 0;
+    font-family: var(--bs-font-monospace);
+    font-size: 0.75rem;
+    color: #9aa4b0;
+    background-color: $code-bg;
     border-radius: $container-radius $container-radius 0px 0px;
   }
   .blog-picture {
@@ -54,34 +56,53 @@
   }
 }
 
-.blog-date {
-  font-weight: lighter;
-  margin-bottom: 0.1rem;
+.blog-description {
+  font-size: 1.12rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
 }
 
-.blog-description {
-  margin-bottom: 1rem;
+.blog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
 }
 
 .blog-divider {
-  border-color: inherit;
-  border-top: 1px solid;
-  margin-bottom: 1.2rem;
+  border-top: 1px solid var(--border);
+  opacity: 1;
+  margin: 20px 0;
 }
 
-.blog-categories {
-  margin-bottom: 0.2rem;
-}
-
-.blog-recommended {
-  color: $font-color-light;
-  background-color: $form-color;
-  text-decoration: none !important;
-  padding: 0.3rem 0.7rem 0.3rem 0.7rem;
-  border-radius: 15px;
+.blog-recommendation-title {
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .blog-recommendation-holder {
-  list-style-type: none;
-  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.blog-recommended {
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  &:hover,
+  &:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
 }

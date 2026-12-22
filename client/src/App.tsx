@@ -1,21 +1,18 @@
-import React, { useContext } from 'react'
+import React from 'react'
 import { BrowserRouter } from 'react-router-dom'
 import NavBar from './components/Navbar/Navbar'
 import Footer from './components/Footer'
-import { ThemeContext } from './contexts/ThemeContext'
 import SwitchComponent from './components/SwitchComponent'
 import { QueryClient, QueryClientProvider } from 'react-query'
 import { ReactQueryDevtools } from 'react-query/devtools'
 
 const App: React.FC = () => {
-  const { isLightTheme } = useContext(ThemeContext)
-  const theme = isLightTheme ? 'light' : 'dark'
   const queryClient = new QueryClient()
 
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <div className={`App min-vh-100 container-${theme}`}>
+        <div className="App">
           <NavBar />
           <SwitchComponent />
           <Footer />

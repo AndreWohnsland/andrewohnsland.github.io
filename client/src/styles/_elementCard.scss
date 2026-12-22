@@ -1,65 +1,53 @@
 @use 'variables' as *;
 
 .card-div {
-  color: $font-color-light;
-  background-color: $form-color;
-  border-radius: 5px;
-  box-shadow:
-    5px 5px 10px rgba(0, 0, 0, 0.3),
-    2px 2px 3px rgba(0, 0, 0, 0.205),
-    -1px 0px 1px rgba(0, 0, 0, 0.178);
-  text-decoration: none !important;
-  padding: 10px 18px 12px 18px;
-  margin-bottom: 20px;
-  transition: 0.4s;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: $container-radius;
+  box-shadow: 0 1px 2px rgba(15, 25, 45, 0.06);
+  padding: 16px 20px 18px;
+  margin-bottom: 14px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    transform 0.15s;
   &:hover,
-  &:focus,
-  &:active {
-    background-color: $primary-color;
-    transition: 0.3s;
-    transform: translate(3px, 0px);
-    box-shadow:
-      -5px 5px 10px rgba(0, 0, 0, 0.3),
-      -2px 2px 3px rgba(0, 0, 0, 0.2),
-      -20px 10px 20px rgba(0, 0, 0, 0.1),
-      1px 0px 1px rgba(0, 0, 0, 0.18);
+  a:focus-visible > & {
+    border-color: var(--accent);
+    box-shadow: 0 6px 18px rgba(15, 25, 45, 0.1);
+    transform: translateY(-1px);
+    .element-card-title {
+      color: var(--accent);
+    }
   }
 }
 
 .element-card-title {
-  text-align: left;
-  padding: 0px 5px 0px 0px;
-  margin-bottom: 0.7rem;
+  font-size: 1.3rem;
+  margin-bottom: 2px;
+  transition: color 0.15s;
 }
 
 .element-card-info {
-  text-align: left;
-  font-size: 0.9rem;
-  font-weight: lighter;
+  font-size: 0.84rem;
+  color: var(--text-muted);
 }
 
 .element-card-desc {
-  text-align: left;
-  text-align: justify;
-  hyphens: auto;
-  margin: 2px 0px 0px 0px;
+  margin: 8px 0 12px;
 }
 
-.element-card-category {
-  text-align: left;
-  text-align: justify;
-  hyphens: auto;
-  margin: 2px 0px 0px 0px;
+.category-tags {
   display: flex;
   flex-wrap: wrap;
-  flex-grow: 1;
+  gap: 6px;
   span {
-    padding: 0px 5px 1px 5px;
-    margin: 8px 8px 0px 0px;
-    background-color: $font-color-light;
-    color: $form-color;
-    font-size: 12px;
+    padding: 2px 9px;
+    background-color: var(--chip-bg);
+    color: var(--chip-text);
+    font-size: 0.8rem;
     font-weight: 500;
-    border-radius: 3px;
+    border-radius: 999px;
   }
 }

@@ -6,9 +6,9 @@ type BannerProps = {
 
 const CaptionBanner: FunctionComponent<BannerProps> = ({ text }) => {
   return (
-    <div className="main-header text-center w-100">
-      <h2>{text}</h2>
-    </div>
+    <header className="page-header">
+      <h1>{text}</h1>
+    </header>
   )
 }
 

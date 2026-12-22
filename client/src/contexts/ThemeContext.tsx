@@ -2,56 +2,29 @@ import React, { createContext, useEffect, useState } from 'react'
 
 type ContextType = {
   isLightTheme: boolean
-  toggleTheme: () => void
-  setTheme: (theme: boolean) => void
-  cacheTheme: (lightTheme: boolean) => void
-  getCachedTheme: () => boolean
+  setTheme: (lightTheme: boolean) => void
 }
 
 export const ThemeContext = createContext<ContextType>({} as ContextType)
 
+const getCachedTheme = (): boolean => localStorage.getItem('theme') !== 'dark'
+
 export const ThemeContextProvider: React.FC<React.PropsWithChildren> = ({
   children,
 }) => {
-  const [lighttheme, setLighttheme] = useState<boolean>(true)
-
-  const getCachedTheme = (): boolean => {
-    const userTheme = localStorage.getItem('theme')
-    let useLightTheme = true
-    if (userTheme !== null) {
-      useLightTheme = userTheme === 'light'
-    }
-    return useLightTheme
-  }
+  const [isLightTheme, setIsLightTheme] = useState<boolean>(getCachedTheme)
 
   useEffect(() => {
-    setLighttheme(getCachedTheme())
-  }, [])
+    document.documentElement.dataset.bsTheme = isLightTheme ? 'light' : 'dark'
+  }, [isLightTheme])
 
-  const cacheTheme = (lightTheme: boolean): void => {
-    const saveTheme = lightTheme ? 'light' : 'dark'
-    localStorage.setItem('theme', saveTheme)
-  }
-
-  const toggleTheme = (): void => {
-    setLighttheme(!lighttheme)
-  }
-
-  const setTheme = (theme: boolean): void => {
-    setLighttheme(theme)
-    cacheTheme(theme)
+  const setTheme = (lightTheme: boolean): void => {
+    setIsLightTheme(lightTheme)
+    localStorage.setItem('theme', lightTheme ? 'light' : 'dark')
   }
 
   return (
-    <ThemeContext.Provider
-      value={{
-        isLightTheme: lighttheme,
-        toggleTheme,
-        setTheme,
-        cacheTheme,
-        getCachedTheme,
-      }}
-    >
+    <ThemeContext.Provider value={{ isLightTheme, setTheme }}>
       {children}
     </ThemeContext.Provider>
   )

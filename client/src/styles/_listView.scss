@@ -1,13 +1,42 @@
 @use 'variables' as *;
 
 .category-multi-select {
-  margin-bottom: 15px;
-  .select__multi-value,
-  .select__multi-value__label {
-    background-color: $form-color;
-    color: $font-color-light;
+  margin-bottom: 16px;
+  .select__control {
+    background-color: var(--surface);
+    border-color: var(--border);
+    border-radius: $container-radius;
+    &--is-focused {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+  }
+  .select__placeholder {
+    color: var(--text-muted);
+  }
+  .select__input-container {
+    color: var(--text);
   }
   .select__menu {
-    color: $font-color-default;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: $container-radius;
+    overflow: hidden;
+  }
+  .select__option--is-focused {
+    background-color: var(--chip-bg);
+    color: var(--chip-text);
+  }
+  .select__multi-value {
+    background-color: var(--chip-bg);
+    border-radius: 999px;
+    padding-left: 4px;
+  }
+  .select__multi-value__label {
+    color: var(--chip-text);
+  }
+  .select__multi-value__remove {
+    color: var(--chip-text);
+    border-radius: 999px;
   }
 }
